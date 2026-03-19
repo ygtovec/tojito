@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwm7ysaf72o5b"]
+
+[ext_resource type="PackedScene" uid="uid://k57nbv5h58y0" path="res://scenes/prefab/player.tscn" id="1_uxjin"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gffjw"]
+
+[node name="GameScene" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("1_uxjin")]
+position = Vector2(5, -11)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 118)
+shape = SubResource("WorldBoundaryShape2D_gffjw")
